@@ -143,7 +143,25 @@ Evaluated across a continuous industrial vibration stream with severe class imba
 
 ```
 .
-├── config.py                  # Hardware parameters, energy models & RL configurations
+├── tinyml_cmdp_iot/                   # Modular PyTorch + Gymnasium + INT8 C-Export Package
+│   ├── configs/
+│   │   ├── hardware_power.yaml        # Datasheet power profile (STM32L4 + IIS3DWB)
+│   │   └── cmdp_config.yaml           # Hyperparameters, epsilon, duty cycles
+│   ├── data/
+│   │   └── preprocess_cwru.py         # File-level split, 4kHz resampling, stream builder
+│   ├── models/
+│   │   ├── tier1_ae.py                # Lightweight 1D Autoencoder (PyTorch)
+│   │   ├── tier2_cnn.py               # Deep 1D-CNN classifier (PyTorch)
+│   │   └── export_tflite.py           # Post-training INT8 quantization & C-array export
+│   ├── rl/
+│   │   ├── env_vibration.py           # Gymnasium CMDP environment with dual energy model
+│   │   └── train_lagrangian.py        # Primal-Dual Lagrangian DQN/PPO trainer
+│   ├── eval/
+│   │   ├── evaluate_baselines.py      # Runs all 4 baselines + CMDP across 5 seeds
+│   │   ├── plot_pareto.py             # Energy vs. FNR Pareto frontier
+│   │   └── results/                   # 5-seed JSON metrics, Pareto PNG & INT8 C headers
+│   └── requirements.txt
+├── config.py                  # Standalone demo hardware parameters & RL configurations
 ├── requirements.txt           # Python dependencies (NumPy, SciPy, PyTorch, Matplotlib)
 ├── run_full_pipeline.py       # Master script running all 7 phases end-to-end
 ├── demo_live_stream.py        # Interactive streaming terminal demonstration (Acts 1 & 2)
@@ -164,7 +182,39 @@ Evaluated across a continuous industrial vibration stream with severe class imba
 
 ---
 
-## Quickstart Instructions
+## Modular PyTorch & Gymnasium Package (`tinyml_cmdp_iot/`)
+
+### 5-Seed Held-Out Evaluation (STM32L4 + IIS3DWB Profile)
+
+Evaluated across 5 random seeds (`[42, 101, 202, 303, 404]`) on a strict file-level held-out split (`eval_stream.npz`, 3,000 windows):
+
+| Policy (5-Seed Mean ± Std) | Avg Power (mW) | Energy Savings (%) | False Negative Rate (%) | Projected Battery Life (Years) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Static 4kHz (Always-On)** | 11.60 ± 0.00 | 0.0 ± 0.0 | 0.00 ± 0.00 | 0.09 |
+| **Static 100Hz (Always-Low)** | 0.40 ± 0.00 | 96.6 ± 0.0 | 100.00 ± 0.00 | 2.67 |
+| **Periodic Duty-Cycle (1/10)** | 1.69 ± 0.00 | 85.4 ± 0.0 | 92.86 ± 0.00 | 0.63 |
+| **Heuristic Threshold** | 9.89 ± 0.00 | 14.7 ± 0.0 | 0.00 ± 0.00 | 0.11 |
+| **CMDP Primal-Dual RL** | **0.66 ± 0.16** | **94.3 ± 1.4** | **0.00 ± 0.00** | **1.71** |
+
+- **Pareto Frontier Plot**: `tinyml_cmdp_iot/eval/results/pareto_energy_vs_fnr.png`
+- **INT8 C-Array Headers**: `tinyml_cmdp_iot/eval/results/c_headers/{tier1_ae_weights.h, tier2_cnn_weights.h, cmdp_dqn_weights.h}`
+
+### Quickstart (`tinyml_cmdp_iot/`)
+
+```bash
+# 1. File-level CWRU preprocessing & imbalanced stream generation
+python3 tinyml_cmdp_iot/data/preprocess_cwru.py
+
+# 2. Train PyTorch models, run 5-seed CMDP & baseline evaluation, export INT8 C headers
+python3 tinyml_cmdp_iot/eval/evaluate_baselines.py
+
+# 3. Plot Energy Savings vs. FNR Pareto frontier
+python3 tinyml_cmdp_iot/eval/plot_pareto.py
+```
+
+---
+
+## Quickstart Instructions (Standalone Demo)
 
 ### 1. Run the Complete 7-Phase Pipeline
 Executes dataset generation, dual-rate filtering, TinyML pre-training, CMDP environment initialization, Primal-Dual DDQN dual ascent, INT8 quantization, and report generation:

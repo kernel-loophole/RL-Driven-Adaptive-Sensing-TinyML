@@ -1,0 +1,64 @@
+# CMDP & Primal-Dual Lagrangian RL Configuration
+
+signal:
+  raw_fs_hz: 12000
+  tier1_fs_hz: 100
+  tier2_fs_hz: 4000
+  window_duration_sec: 0.25
+  tier1_samples: 25             # 100 Hz * 0.25 s
+  tier2_samples: 1000           # 4000 Hz * 0.25 s
+  tier1_lpf_cutoff_hz: 45.0
+  tier2_lpf_cutoff_hz: 1800.0
+
+stream:
+  train_windows: 3000
+  eval_windows: 3000
+  fault_ratio: 0.001            # <0.1% fault rate (99.9% healthy)
+  burst_min_windows: 5
+  burst_max_windows: 15
+  file_split_seed: 42
+
+models:
+  tier1_ae:
+    input_dim: 25
+    latent_dim: 4
+    hidden_dim: 12
+    epochs: 30
+    batch_size: 64
+    lr: 0.003
+  tier2_cnn:
+    input_length: 1000
+    epochs: 20
+    batch_size: 32
+    lr: 0.0015
+    fault_class_weight: 100.0
+
+cmdp:
+  state_dim: 6                  # [tkeo_mean, tkeo_var, tkeo_kurt, tkeo_crest, ae_mse, prev_action]
+  action_dim: 2                 # 0: Tier 1 (100 Hz), 1: Tier 2 (4000 Hz)
+  gamma: 0.95
+  weight_energy: 1.0
+  hysteresis_penalty: 0.05      # Penalizes rapid mode thrashing
+  epsilon_fnr: 0.000            # Target False Negative Rate (Zero-FN)
+
+rl:
+  algorithm: "dqn"              # "dqn" or "ppo"
+  hidden_dim: 32
+  lr: 0.001
+  episodes: 35
+  episode_length: 1500
+  batch_size: 64
+  buffer_capacity: 15000
+  target_update_freq: 3
+  epsilon_start: 1.0
+  epsilon_end: 0.02
+  epsilon_decay: 0.88
+  initial_lambda: 5.0
+  eta_lambda: 15.0              # Dual ascent step size
+  max_lambda: 200.0
+
+evaluation:
+  seeds: [42, 101, 202, 303, 404]
+  duty_cycle_interval: 10       # Periodic baseline: wake to Tier 2 every N windows
+  heuristic_kurtosis_thresh: 0.8
+  heuristic_ae_thresh: 1.2

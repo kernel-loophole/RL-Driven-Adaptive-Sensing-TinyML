@@ -1,0 +1,44 @@
+# Hardware Power Profile: STM32L4 (ARM Cortex-M4) + ST IIS3DWB / ADXL355 MEMS
+# All currents in mA/uA, voltages in V, timings in ms, energies in mJ per 0.25s window
+
+mcu:
+  name: "STM32L476RG (ARM Cortex-M4)"
+  vdd_volts: 3.3
+  clock_mhz: 80.0
+  total_flash_kb: 1024.0
+  total_sram_kb: 128.0
+  active_current_ma: 8.4        # ~105 uA/MHz @ 80 MHz
+  dma_spi_current_ma: 1.8       # DMA + SPI peripheral active
+  stop2_sleep_current_ua: 1.4   # Deep sleep with RTC active
+
+sensor:
+  name: "ST IIS3DWB (Ultra-wideband 3-axis MEMS)"
+  vdd_volts: 3.3
+  active_current_ma: 1.1        # Continuous 26.67 kHz / 4 kHz ODR
+  low_power_duty_current_ma: 0.11 # Duty-cycled 100 Hz polling
+  standby_current_ua: 5.0
+  wakeup_settling_ms: 10.0      # Analog + digital FIR filter settling time
+
+battery:
+  chemistry: "Li-SOCl2 (AA Primary Cell)"
+  nominal_voltage_v: 3.6
+  capacity_mah: 2600.0
+  total_energy_joules: 33696.0  # 2.6 Ah * 3.6 V * 3600 s
+
+window:
+  duration_sec: 0.25            # 250 ms inference window
+
+energy_per_window_mj:
+  # Tier 1 (100 Hz): Duty-cycled sensor + 2ms AE & RL inference + 248ms Stop2 sleep
+  tier1_sense_mj: 0.085
+  tier1_compute_mj: 0.015
+  tier1_total_mj: 0.100
+
+  # Tier 2 (4,000 Hz): Continuous MEMS active + DMA + 45ms 1D-CNN inference
+  tier2_sense_mj: 1.485
+  tier2_compute_mj: 1.415
+  tier2_total_mj: 2.900
+
+  # Mode transition costs (filter settling + SPI reconfig)
+  transition_0_to_1_mj: 0.350
+  transition_1_to_0_mj: 0.080

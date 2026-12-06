@@ -1,0 +1,12 @@
+{
+  "total_windows": 3000,
+  "fault_windows": 14,
+  "fault_pct": 0.46666666666666673,
+  "bursts": [
+    {
+      "start": 1075,
+      "end": 1089,
+      "length": 14
+    }
+  ]
+}

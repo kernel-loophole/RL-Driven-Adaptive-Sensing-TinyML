@@ -1,0 +1,313 @@
+{
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "summary": {
+    "Static 4kHz (Always-On)": {
+      "energy_savings_pct_mean": -0.00402298850570304,
+      "energy_savings_pct_std": 0.0,
+      "avg_power_mw_mean": 11.600466666666662,
+      "avg_power_mw_std": 0.0,
+      "fnr_pct_mean": 0.0,
+      "fnr_pct_std": 0.0,
+      "far_pct_mean": 100.0,
+      "far_pct_std": 0.0,
+      "switches_mean": 1.0,
+      "switches_std": 0.0,
+      "battery_life_years_mean": 0.09204472868748267,
+      "battery_life_years_std": 0.0
+    },
+    "Static 100Hz (Always-Low)": {
+      "energy_savings_pct_mean": 96.55172413793103,
+      "energy_savings_pct_std": 0.0,
+      "avg_power_mw_mean": 0.3999999999999999,
+      "avg_power_mw_std": 0.0,
+      "fnr_pct_mean": 100.0,
+      "fnr_pct_std": 0.0,
+      "far_pct_mean": 0.0,
+      "far_pct_std": 0.0,
+      "switches_mean": 0.0,
+      "switches_std": 0.0,
+      "battery_life_years_mean": 2.669404517453799,
+      "battery_life_years_std": 0.0
+    },
+    "Periodic Duty-Cycle (1/10)": {
+      "energy_savings_pct_mean": 85.41379310344827,
+      "energy_savings_pct_std": 0.0,
+      "avg_power_mw_mean": 1.6919999999999997,
+      "avg_power_mw_std": 2.220446049250313e-16,
+      "fnr_pct_mean": 92.85714285714286,
+      "fnr_pct_std": 0.0,
+      "far_pct_mean": 10.013395847287342,
+      "far_pct_std": 0.0,
+      "switches_mean": 600.0,
+      "switches_std": 0.0,
+      "battery_life_years_mean": 0.631064897743215,
+      "battery_life_years_std": 0.0
+    },
+    "Heuristic Threshold": {
+      "energy_savings_pct_mean": 14.742528735632188,
+      "energy_savings_pct_std": 0.0,
+      "avg_power_mw_mean": 9.889866666666666,
+      "avg_power_mw_std": 0.0,
+      "fnr_pct_mean": 0.0,
+      "fnr_pct_std": 0.0,
+      "far_pct_mean": 82.41795043536504,
+      "far_pct_std": 0.0,
+      "switches_mean": 871.0,
+      "switches_std": 0.0,
+      "battery_life_years_mean": 0.10796523785101782,
+      "battery_life_years_std": 0.0
+    },
+    "CMDP Primal-Dual RL": {
+      "energy_savings_pct_mean": 94.28689655172414,
+      "energy_savings_pct_std": 1.3848316179666866,
+      "avg_power_mw_mean": 0.66272,
+      "avg_power_mw_std": 0.16064046768413548,
+      "fnr_pct_mean": 0.0,
+      "fnr_pct_std": 0.0,
+      "far_pct_mean": 1.6409912926992631,
+      "far_pct_std": 1.2534247418166444,
+      "switches_mean": 96.0,
+      "switches_std": 73.0698296152386,
+      "battery_life_years_mean": 1.7134083440079486,
+      "battery_life_years_std": 0.42735777236812084
+    }
+  },
+  "raw_runs": {
+    "Static 4kHz (Always-On)": [
+      {
+        "energy_savings_pct": -0.00402298850570304,
+        "avg_power_mw": 11.600466666666662,
+        "fnr_pct": 0.0,
+        "far_pct": 100.0,
+        "switches": 1,
+        "battery_life_years": 0.09204472868748267
+      },
+      {
+        "energy_savings_pct": -0.00402298850570304,
+        "avg_power_mw": 11.600466666666662,
+        "fnr_pct": 0.0,
+        "far_pct": 100.0,
+        "switches": 1,
+        "battery_life_years": 0.09204472868748267
+      },
+      {
+        "energy_savings_pct": -0.00402298850570304,
+        "avg_power_mw": 11.600466666666662,
+        "fnr_pct": 0.0,
+        "far_pct": 100.0,
+        "switches": 1,
+        "battery_life_years": 0.09204472868748267
+      },
+      {
+        "energy_savings_pct": -0.00402298850570304,
+        "avg_power_mw": 11.600466666666662,
+        "fnr_pct": 0.0,
+        "far_pct": 100.0,
+        "switches": 1,
+        "battery_life_years": 0.09204472868748267
+      },
+      {
+        "energy_savings_pct": -0.00402298850570304,
+        "avg_power_mw": 11.600466666666662,
+        "fnr_pct": 0.0,
+        "far_pct": 100.0,
+        "switches": 1,
+        "battery_life_years": 0.09204472868748267
+      }
+    ],
+    "Static 100Hz (Always-Low)": [
+      {
+        "energy_savings_pct": 96.55172413793103,
+        "avg_power_mw": 0.3999999999999999,
+        "fnr_pct": 100.0,
+        "far_pct": 0.0,
+        "switches": 0,
+        "battery_life_years": 2.669404517453799
+      },
+      {
+        "energy_savings_pct": 96.55172413793103,
+        "avg_power_mw": 0.3999999999999999,
+        "fnr_pct": 100.0,
+        "far_pct": 0.0,
+        "switches": 0,
+        "battery_life_years": 2.669404517453799
+      },
+      {
+        "energy_savings_pct": 96.55172413793103,
+        "avg_power_mw": 0.3999999999999999,
+        "fnr_pct": 100.0,
+        "far_pct": 0.0,
+        "switches": 0,
+        "battery_life_years": 2.669404517453799
+      },
+      {
+        "energy_savings_pct": 96.55172413793103,
+        "avg_power_mw": 0.3999999999999999,
+        "fnr_pct": 100.0,
+        "far_pct": 0.0,
+        "switches": 0,
+        "battery_life_years": 2.669404517453799
+      },
+      {
+        "energy_savings_pct": 96.55172413793103,
+        "avg_power_mw": 0.3999999999999999,
+        "fnr_pct": 100.0,
+        "far_pct": 0.0,
+        "switches": 0,
+        "battery_life_years": 2.669404517453799
+      }
+    ],
+    "Periodic Duty-Cycle (1/10)": [
+      {
+        "energy_savings_pct": 85.41379310344827,
+        "avg_power_mw": 1.692,
+        "fnr_pct": 92.85714285714286,
+        "far_pct": 10.013395847287342,
+        "switches": 600,
+        "battery_life_years": 0.631064897743215
+      },
+      {
+        "energy_savings_pct": 85.41379310344827,
+        "avg_power_mw": 1.692,
+        "fnr_pct": 92.85714285714286,
+        "far_pct": 10.013395847287342,
+        "switches": 600,
+        "battery_life_years": 0.631064897743215
+      },
+      {
+        "energy_savings_pct": 85.41379310344827,
+        "avg_power_mw": 1.692,
+        "fnr_pct": 92.85714285714286,
+        "far_pct": 10.013395847287342,
+        "switches": 600,
+        "battery_life_years": 0.631064897743215
+      },
+      {
+        "energy_savings_pct": 85.41379310344827,
+        "avg_power_mw": 1.692,
+        "fnr_pct": 92.85714285714286,
+        "far_pct": 10.013395847287342,
+        "switches": 600,
+        "battery_life_years": 0.631064897743215
+      },
+      {
+        "energy_savings_pct": 85.41379310344827,
+        "avg_power_mw": 1.692,
+        "fnr_pct": 92.85714285714286,
+        "far_pct": 10.013395847287342,
+        "switches": 600,
+        "battery_life_years": 0.631064897743215
+      }
+    ],
+    "Heuristic Threshold": [
+      {
+        "energy_savings_pct": 14.742528735632188,
+        "avg_power_mw": 9.889866666666666,
+        "fnr_pct": 0.0,
+        "far_pct": 82.41795043536504,
+        "switches": 871,
+        "battery_life_years": 0.10796523785101782
+      },
+      {
+        "energy_savings_pct": 14.742528735632188,
+        "avg_power_mw": 9.889866666666666,
+        "fnr_pct": 0.0,
+        "far_pct": 82.41795043536504,
+        "switches": 871,
+        "battery_life_years": 0.10796523785101782
+      },
+      {
+        "energy_savings_pct": 14.742528735632188,
+        "avg_power_mw": 9.889866666666666,
+        "fnr_pct": 0.0,
+        "far_pct": 82.41795043536504,
+        "switches": 871,
+        "battery_life_years": 0.10796523785101782
+      },
+      {
+        "energy_savings_pct": 14.742528735632188,
+        "avg_power_mw": 9.889866666666666,
+        "fnr_pct": 0.0,
+        "far_pct": 82.41795043536504,
+        "switches": 871,
+        "battery_life_years": 0.10796523785101782
+      },
+      {
+        "energy_savings_pct": 14.742528735632188,
+        "avg_power_mw": 9.889866666666666,
+        "fnr_pct": 0.0,
+        "far_pct": 82.41795043536504,
+        "switches": 871,
+        "battery_life_years": 0.10796523785101782
+      }
+    ],
+    "CMDP Primal-Dual RL": [
+      {
+        "energy_savings_pct": 95.42793103448275,
+        "avg_power_mw": 0.53036,
+        "fnr_pct": 0.0,
+        "far_pct": 0.6028131279303416,
+        "switches": 38,
+        "battery_life_years": 2.0132774096491435
+      },
+      {
+        "energy_savings_pct": 92.64344827586207,
+        "avg_power_mw": 0.85336,
+        "fnr_pct": 0.0,
+        "far_pct": 3.114534494306765,
+        "switches": 188,
+        "battery_life_years": 1.2512442661731502
+      },
+      {
+        "energy_savings_pct": 96.09620689655173,
+        "avg_power_mw": 0.4528399999999999,
+        "fnr_pct": 0.0,
+        "far_pct": 0.0,
+        "switches": 2,
+        "battery_life_years": 2.357922902087977
+      },
+      {
+        "energy_savings_pct": 94.48735632183907,
+        "avg_power_mw": 0.6394666666666665,
+        "fnr_pct": 0.0,
+        "far_pct": 1.4735432016075016,
+        "switches": 80,
+        "battery_life_years": 1.6697692978234775
+      },
+      {
+        "energy_savings_pct": 92.77954022988506,
+        "avg_power_mw": 0.8375733333333333,
+        "fnr_pct": 0.0,
+        "far_pct": 3.014065639651708,
+        "switches": 172,
+        "battery_life_years": 1.2748278443059948
+      }
+    ]
+  },
+  "int8_flash_footprint": {
+    "tier1_ae": {
+      "fp32_bytes": 2996.0,
+      "int8_bytes": 781.0,
+      "int8_kb": 0.7626953125,
+      "compression_ratio": 3.8361075544174135
+    },
+    "tier2_cnn": {
+      "fp32_bytes": 4360.0,
+      "int8_bytes": 1138.0,
+      "int8_kb": 1.111328125,
+      "compression_ratio": 3.8312829525483303
+    },
+    "cmdp_dqn": {
+      "fp32_bytes": 5384.0,
+      "int8_bytes": 1370.0,
+      "int8_kb": 1.337890625,
+      "compression_ratio": 3.9299270072992702
+    }
+  }
+}
